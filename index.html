@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melissa Lisboa - Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0f0f1a;
+            color: white;
+            min-height: 100vh;
+        }
+        
+        /* HEADER */
+        .header {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(rgba(15,15,26,0.7), rgba(15,15,26,0.5)), 
+                        url('https://i.imgur.com/CegHbaP.jpeg');
+            background-size: cover;
+            background-position: center 30%;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            margin-bottom: 40px;
+        }
+        
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255,255,255,0.8);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .name {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        /* LOGOS NO TOPO - 2 LINHAS DE 4 */
+        .top-logos-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+        
+        .logo-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .logo-item {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100px;
+        }
+        
+        .logo-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .logo-icon {
+            width: 65px;
+            height: 65px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .logo-icon img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+        
+        .logo-item:hover .logo-icon {
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            transform: scale(1.1);
+        }
+        
+        .logo-name {
+            font-size: 1em;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            padding: 6px 14px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* GALERIA DE FOTOS - GRID 4 COLUNAS */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px 50px;
+        }
+        
+        /* Ajuste para 8 cards em grid 4x2 */
+        .gallery .photo-card:nth-child(5) {
+            grid-column: 1;
+        }
+        
+        .gallery .photo-card:nth-child(6) {
+            grid-column: 2;
+        }
+        
+        .gallery .photo-card:nth-child(7) {
+            grid-column: 3;
+        }
+        
+        .gallery .photo-card:nth-child(8) {
+            grid-column: 4;
+        }
+        
+        .photo-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .photo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            background: rgba(255,255,255,0.08);
+        }
+        
+        .photo-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+        }
+        
+        .photo-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            transition: transform 0.3s ease;
+        }
+        
+        /* AJUSTES DE ENQUADRAMENTO PARA FOCAR NO ROSTO */
+        /* Privacy - foco no rosto */
+        .photo-card:nth-child(1) .photo-container img {
+            object-position: center 20%;
+        }
+        
+        /* Telegram VIP - foco no rosto */
+        .photo-card:nth-child(2) .photo-container img {
+            object-position: center 10%;
+        }
+        
+        /* Telegram Free - foco no rosto */
+        .photo-card:nth-child(3) .photo-container img {
+            object-position: center 30%;
+        }
+        
+        /* OnlyFans - mantém padrão */
+        .photo-card:nth-child(4) .photo-container img {
+            object-position: center center;
+        }
+        
+        /* Twitter - foco no rosto */
+        .photo-card:nth-child(5) .photo-container img {
+            object-position: center 25%;
+        }
+        
+        /* Instagram - mantém padrão */
+        .photo-card:nth-child(6) .photo-container img {
+            object-position: center center;
+        }
+        
+        /* Stripchat - mantém padrão */
+        .photo-card:nth-child(7) .photo-container img {
+            object-position: center center;
+        }
+        
+        /* Meu Site - foco no rosto */
+        .photo-card:nth-child(8) .photo-container img {
+            object-position: center 20%;
+        }
+        
+        .photo-card:hover .photo-container img {
+            transform: scale(1.05);
+        }
+        
+        /* LOGO NO CANTO DA FOTO */
+        .photo-logo {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.6);
+            z-index: 2;
+        }
+        
+        .photo-logo img {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+        }
+        
+        /* NOME DENTRO DA FOTO */
+        .platform-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 18px;
+            text-align: center;
+            font-weight: 600;
+            color: white;
+            font-size: 1.1em;
+            background: rgba(60, 60, 60, 0.7);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin: 0;
+            z-index: 2;
+        }
+        
+        /* CORES DAS LOGOS */
+        .privacy { 
+            background: #FFFFFF;
+            color: #000;
+        }
+        .telegram-vip { 
+            background: #0088CC;
+            color: white;
+        }
+        .telegram-free { 
+            background: #24A1DE;
+            color: white;
+        }
+        .onlyfans { 
+            background: #FFFFFF;
+            color: white;
+        }
+        .twitter { 
+            background: #1DA1F2;
+            color: white;
+        }
+        .instagram { 
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+        .stripchat { 
+            background: #FF0000;
+            color: white;
+        }
+        .website { 
+            background: linear-gradient(45deg, #8a2be2, #ff6b8b);
+            color: white;
+        }
+        
+        /* Estilo para ícones com imagem */
+        .logo-icon.img-icon,
+        .photo-logo.img-icon {
+            background: rgba(255,255,255,0.95);
+        }
+        
+        .logo-icon.img-icon img,
+        .photo-logo.img-icon img {
+            width: 28px;
+            height: 28px;
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .header {
+                height: 150px;
+                padding: 0 20px;
+            }
+            
+            .profile-pic {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .name {
+                font-size: 2em;
+            }
+            
+            .logo-row {
+                gap: 25px;
+            }
+            
+            .logo-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.6em;
+            }
+            
+            .logo-icon img {
+                width: 25px;
+                height: 25px;
+            }
+            
+            .logo-name {
+                padding: 5px 10px;
+                font-size: 0.9em;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0 20px 30px;
+            }
+            
+            .gallery .photo-card:nth-child(5),
+            .gallery .photo-card:nth-child(6),
+            .gallery .photo-card:nth-child(7),
+            .gallery .photo-card:nth-child(8) {
+                grid-column: auto;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="profile-container">
+            <img src="https://i.imgur.com/z9A0k6g.jpeg" alt="Melissa Lisboa" class="profile-pic">
+            <div class="name">Melissa Lisboa</div>
+        </div>
+    </div>
+    
+    <!-- LOGOS NO TOPO - 2 LINHAS DE 4 -->
+    <div class="top-logos-container">
+        <!-- PRIMEIRA LINHA - 4 ÍCONES -->
+        <div class="logo-row">
+            <!-- PRIVACY -->
+            <div class="logo-item" onclick="window.open('https://privacy.com.br/Checkout/melissalisboa', '_blank')">
+                <div class="logo-icon privacy img-icon">
+                    <img src="https://i.imgur.com/3eyn7gr.png" alt="Privacy">
+                </div>
+                <div class="logo-name">Privacy</div>
+            </div>
+            
+            <!-- TELEGRAM VIP -->
+            <div class="logo-item" onclick="window.open('http://t.me/MelissaLisboaof_bot', '_blank')">
+                <div class="logo-icon telegram-vip">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <div class="logo-name">Telegram VIP</div>
+            </div>
+            
+            <!-- TELEGRAM FREE -->
+            <div class="logo-item" onclick="window.open('https://t.me/+JxQTXLHd_lA0ZjUx', '_blank')">
+                <div class="logo-icon telegram-free">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <div class="logo-name">Telegram Free</div>
+            </div>
+            
+            <!-- ONLYFANS -->
+            <div class="logo-item" onclick="window.open('https://onlyfans.com/melissalisboa', '_blank')">
+                <div class="logo-icon onlyfans">
+                    <img src="https://i.imgur.com/yEygxza.jpeg" >
+                </div>
+                <div class="logo-name">OnlyFans</div>
+            </div>
+        </div>
+        
+        <!-- SEGUNDA LINHA - 4 ÍCONES -->
+        <div class="logo-row">
+            <!-- TWITTER -->
+            <div class="logo-item" onclick="window.open('https://x.com/melissalisboaof?s=21', '_blank')">
+                <div class="logo-icon twitter">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <div class="logo-name">Twitter</div>
+            </div>
+            
+            <!-- INSTAGRAM -->
+            <div class="logo-item" onclick="window.open('https://www.instagram.com/liisboamel?igsh=OGF1YXdxeHQwNHpt&utm_source=qr', '_blank')">
+                <div class="logo-icon instagram">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="logo-name">Instagram</div>
+            </div>
+            
+            <!-- STRIPCHAT -->
+            <div class="logo-item" onclick="window.open('https://br.stripchat.com/melisboa/profile', '_blank')">
+                <div class="logo-icon stripchat">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="logo-name">Stripchat</div>
+            </div>
+            
+            <!-- SITE PESSOAL -->
+            <div class="logo-item" onclick="window.open('https://melissalisboa.com', '_blank')">
+                <div class="logo-icon website">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="logo-name">Meu Site</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALERIA DE FOTOS - 8 PLATAFORMAS -->
+    <div class="gallery">
+        <!-- PRIVACY -->
+        <div class="photo-card">
+            <div class="photo-container">
+                <a href="https://privacy.com.br/Checkout/melissalisboa" target="_blank" class="photo-link">
+                    <img src="https://i.imgur.com/EuzIZex.jpeg" alt="Privacy">
+                </a>
+                <div class="photo-logo privacy img-icon">
+                    <img src="https://i.imgur.com/3eyn7gr.png" alt="Privacy">
+                </div>
+                <div class="platform-name">Privacy</div>
+            </div>
+        </div>
+        
+        <!-- TELEGRAM VIP -->
+        <div class="photo-card">
+            <div class="photo-container">
+                <a href="http://t.me/MelissaLisboaof_bot" target="_blank" class="photo-link">
+                    <img src="https://i.imgur.com/itOVwjT.jpeg" alt="Telegram VIP">
+                </a>
+                <div class="photo-logo telegram-vip">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <div class="platform-name">Telegram VIP</div>
+            </div>
+        </div>
+        
+        <!-- TELEGRAM FREE -->
+        <div class="photo-card">
+            <div class="photo-container">
+                <a href="https://t.me/+JxQTXLHd_lA0ZjUx" target="_blank" class="photo-link">
+                    <img src="https://i.imgur.com/JtmPdZK.jpeg" alt="Telegram Free">
+                </a>
+                <div class="photo-logo telegram-free">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <div class="platform-name">Telegram Free</div>
+            </div>
+        </div>
+        
+        <!-- ONLYFANS -->
+        <div class="photo-card">
+            <div class="photo-container">
+                <a href="https://onlyfans.com/melissalisboa" target="_blank" class="photo-link">
+                    <img src="https://i.imgur.com/Q27Dlrz.jpeg" alt="OnlyFans">
+                </a>
+                <div class="photo-logo onlyfans">
+                    <img src="https://i.imgur.com/yEygxza.jpeg">
+                </div>
+                <div class="platform-name">OnlyFans</div>
+            </div>
+        </div>
+        
+        <!-- TWITTER -->
+        <div class="photo-card">
+            <div class="photo-container">
+                <a href="https://x.com/melissalisboaof?s=21" target="_blank" class="photo-link">
+                    <img src="https://i.imgur.com/K516foa.jpeg" alt="Twitter">
+                </a>
+                <div class="photo-logo twitter">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <div class="platform-name">Twitter</div>
+            </div>
+        </div>
+        
+        <!-- INSTAGRAM -->
+        <div class="photo-card">
+            <div class="photo-container">
+                <a href="https://www.instagram.com/liisboamel?igsh=OGF1YXdxeHQwNHpt&utm_source=qr" target="_blank" class="photo-link">
+                    <img src="https://i.imgur.com/srOb7Le.jpeg" alt="Instagram">
+                </a>
+                <div class="photo-logo instagram">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="platform-name">Instagram</div>
+            </div>
+        </div>
+        
+        <!-- STRIPCHAT -->
+        <div class="photo-card">
+            <div class="photo-container">
+                <a href="https://br.stripchat.com/melisboa/profile" target="_blank" class="photo-link">
+                    <img src="https://i.imgur.com/8WpJqik.jpeg" alt="Stripchat">
+                </a>
+                <div class="photo-logo stripchat">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="platform-name">Stripchat</div>
+            </div>
+        </div>
+        
+        <!-- SITE PESSOAL -->
+        <div class="photo-card">
+            <div class="photo-container">
+                <a href="https://melissalisboa.com" target="_blank" class="photo-link">
+                    <img src="https://i.imgur.com/qhv94hj.jpeg" alt="Meu Site">
+                </a>
+                <div class="photo-logo website">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="platform-name">Meu Site</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
